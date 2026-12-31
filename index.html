@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b35">
+  <meta name="description" content="Muhammad Amirul Haizat's Android Development ePortfolio, documenting Labs 0–5 and Android Projects 1 and 2.">
+  <title>Android Development | Student ePortfolio</title>
+
+  <style>
+    :root {
+      --bg: #071b35;
+      --bg-secondary: #0b2545;
+      --surface: #102e50;
+      --surface-light: #163b60;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #60a5fa;
+      --text: #f1f7ff;
+      --muted: #a8bdd5;
+      --border: rgba(148, 190, 226, .17);
+      --radius: 16px;
+      --max-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 27, 53, .94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 850;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+      background:
+        radial-gradient(ellipse at 85% 15%, rgba(14, 165, 233, .19), transparent 35%),
+        radial-gradient(ellipse at 10% 80%, rgba(37, 99, 235, .12), transparent 35%);
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin: 20px 0;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 700px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 21px;
+      border-radius: 9px;
+      font-weight: 750;
+      font-size: .9rem;
+      transition: .2s;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #061a30;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: var(--border);
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* General sections */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-label {
+      color: var(--primary);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: -1px;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    /* Profile */
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 25px;
+    }
+
+    .profile-card {
+      padding: 30px;
+      border: 1px solid var(--border);
+      background: linear-gradient(140deg, var(--surface), var(--bg-secondary));
+      border-radius: var(--radius);
+    }
+
+    .profile-card h3 {
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+    }
+
+    .profile-card p {
+      color: var(--muted);
+    }
+
+    .details {
+      display: grid;
+      gap: 15px;
+    }
+
+    .detail {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .detail span:first-child {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    .detail strong {
+      font-size: .95rem;
+    }
+
+    /* Cards */
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, var(--surface), var(--bg-secondary));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, .55);
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .card-number {
+      color: var(--primary);
+      font-size: .78rem;
+      font-weight: 850;
+      letter-spacing: 1.5px;
+    }
+
+    .tag {
+      background: rgba(56, 189, 248, .1);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, .25);
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .card-description {
+      color: var(--muted);
+      font-size: .93rem;
+      margin-bottom: 20px;
+    }
+
+    .video-heading {
+      font-size: .85rem;
+      font-weight: 750;
+      margin-bottom: 10px;
+      color: #dceeff;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020b17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 15px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .reflection-box {
+      margin-top: 20px;
+      background: rgba(56, 189, 248, .055);
+      border-left: 3px solid var(--primary);
+      padding: 15px;
+      border-radius: 0 9px 9px 0;
+    }
+
+    .reflection-box strong {
+      display: block;
+      color: var(--primary);
+      font-size: .82rem;
+      margin-bottom: 5px;
+    }
+
+    .reflection-box p {
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    /* Projects */
+
+    .project-card {
+      border-color: rgba(56, 189, 248, .3);
+    }
+
+    .project-card .card-content {
+      padding: 28px;
+    }
+
+    .project-info {
+      display: grid;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .project-info h4 {
+      color: var(--primary);
+      font-size: .87rem;
+      margin-bottom: 4px;
+    }
+
+    .project-info p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .project-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    /* SDG */
+
+    .sdg-panel {
+      padding: 30px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(56, 189, 248, .3);
+      background: linear-gradient(120deg, #0c3558, #0b2545);
+    }
+
+    .sdg-number {
+      color: var(--primary);
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 15px;
+    }
+
+    .sdg-panel h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .sdg-panel p {
+      color: var(--muted);
+      max-width: 850px;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      padding: 11px 17px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 9px;
+      color: #d6eaff;
+      font-size: .9rem;
+      font-weight: 650;
+      transition: .2s;
+    }
+
+    .skill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Resources */
+
+    .resource-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .resource-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 17px 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      transition: .2s;
+    }
+
+    .resource-item:hover {
+      border-color: var(--primary);
+      background: var(--surface-light);
+    }
+
+    .resource-item span {
+      font-weight: 650;
+      font-size: .92rem;
+    }
+
+    .resource-item small {
+      color: var(--primary);
+    }
+
+    .acknowledgement {
+      margin-top: 25px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #041326;
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .footer-content p {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .footer-content strong {
+      color: var(--text);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 850px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        min-height: 65px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 490px;
+        padding: 65px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        padding: 22px;
+      }
+
+      .resource-item {
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav aria-label="Main navigation">
+      <a href="#home" class="logo">ANDROID<span>PORTFOLIO.</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">UKM · Android Application Development</div>
+
+        <h1>
+          Building Ideas Into
+          <span>Android Applications.</span>
+        </h1>
+
+        <p class="hero-description">
+          Welcome to my Android Development ePortfolio. This portfolio
+          documents my learning journey through practical laboratory
+          activities and application development projects using Kotlin,
+          Android Studio and Jetpack Compose.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#labs" class="btn btn-primary">Explore My Labs</a>
+          <a href="#projects" class="btn btn-outline">View My Projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+
+  <section id="profile">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-label">Student Information</div>
+        <h2>About Me</h2>
+        <p>Student profile and academic information.</p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-card">
+          <h3>Introduction</h3>
+          <p>
+            I am a Computer Science undergraduate at Universiti Kebangsaan
+            Malaysia with an interest in software and mobile application
+            development. Through this course, I aim to strengthen my
+            programming knowledge and practical skills by developing
+            functional Android applications with modern development tools.
+          </p>
+        </div>
+
+        <div class="profile-card details">
+          <div class="detail">
+            <span>Name</span>
+            <strong>Muhammad Amirul Haizat bin Mod Azmi</strong>
+          </div>
+
+          <div class="detail">
+            <span>Matric Number</span>
+            <strong>A216622</strong>
+          </div>
+
+          <div class="detail">
+            <span>Programme</span>
+            <strong>Bachelor of Computer Science with Honours</strong>
+          </div>
+
+          <div class="detail">
+            <span>University</span>
+            <strong>Universiti Kebangsaan Malaysia (UKM)</strong>
+          </div>
+
+          <div class="detail">
+            <span>Instructor</span>
+            <strong>[INSERT INSTRUCTOR NAME]</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDG -->
+
+  <section id="sdg">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-label">Sustainable Development Goals</div>
+        <h2>My SDG Focus</h2>
+      </div>
+
+      <div class="sdg-panel">
+        <div class="sdg-number">01</div>
+        <h3>SDG 1 – No Poverty</h3>
+        <p>
+          My Android application projects support SDG 1 by promoting
+          better financial awareness and personal money management.
+          SpendWise provides users with tools to record income, monitor
+          expenses and organise their financial information, helping
+          encourage more informed financial decisions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LABS -->
+
+  <section id="labs">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-label">Practical Learning</div>
+        <h2>Laboratory Activities</h2>
+        <p>
+          A collection of practical exercises covering the fundamentals
+          of Android application development.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- LAB 0 -->
+
+        <article class="card">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-number">LAB 00</span>
+              <span class="tag">Introduction</span>
+            </div>
+
+            <h3>Getting Started with Android Development</h3>
+
+            <p class="card-description">
+              Introduction to Android development, including the
+              development environment, Android Studio setup and the
+              initial steps required to create an Android application.
+            </p>
+
+            <div class="video-heading">Lab 0 – Video Demonstration</div>
+
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/REPLACE_LAB0_VIDEO_ID"
+                title="Lab 0 Getting Started with Android Development video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="reflection-box">
+              <strong>Learning Reflection</strong>
+              <p>
+                This laboratory introduced me to the Android development
+                environment and the tools required to build mobile
+                applications. I learned the importance of configuring
+                the development environment correctly before starting
+                the implementation process.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 1 -->
+
+        <article class="card">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-number">LAB 01</span>
+              <span class="tag">User Interface</span>
+            </div>
+
+            <h3>Basic Layout with Jetpack Compose</h3>
+
+            <p class="card-description">
+              Learning the fundamentals of designing Android interfaces
+              using Jetpack Compose, including composable functions
+              and layout components.
+            </p>
+
+            <div class="video-heading">Lab 1 – Video Demonstration</div>
+
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/REPLACE_LAB1_VIDEO_ID"
+                title="Lab 1 Basic Layout with Jetpack Compose video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="reflection-box">
+              <strong>Learning Reflection</strong>
+              <p>
+                Through this laboratory, I learned how to construct
+                Android user interfaces using Jetpack Compose. I gained
+                experience arranging components and organising interface
+                elements to create a structured and readable layout.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 2 -->
+
+        <article class="card">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-number">LAB 02</span>
+              <span class="tag">Interaction</span>
+            </div>
+
+            <h3>Interaction with Jetpack Compose</h3>
+
+            <p class="card-description">
+              Exploring interactive components, user input, event
+              handling and state management in Jetpack Compose.
+            </p>
+
+            <div class="video-heading">Lab 2 – Video Demonstration</div>
+
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/REPLACE_LAB2_VIDEO_ID"
+                title="Lab 2 Interaction with Jetpack Compose video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="reflection-box">
+              <strong>Learning Reflection</strong>
+              <p>
+                This laboratory helped me understand how an application
+                responds to user actions. I learned to work with
+                interactive components and state changes to make the
+                application more responsive and functional.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 3 -->
+
+        <article class="card">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-number">LAB 03</span>
+              <span class="tag">Material Design</span>
+            </div>
+
+            <h3>Material Design</h3>
+
+            <p class="card-description">
+              Applying Material Design concepts and components to
+              improve the visual consistency, usability and structure
+              of Android application interfaces.
+            </p>
+
+            <div class="video-heading">Lab 3 – Video Demonstration</div>
+
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/REPLACE_LAB3_VIDEO_ID"
+                title="Lab 3 Material Design video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="reflection-box">
+              <strong>Learning Reflection</strong>
+              <p>
+                I learned how Material Design provides a consistent
+                approach to developing Android interfaces. This
+                laboratory improved my understanding of component
+                styling, visual hierarchy and interface presentation.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 4 -->
+
+        <article class="card">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-number">LAB 04</span>
+              <span class="tag">Navigation</span>
+            </div>
+
+            <h3>Navigation</h3>
+
+            <p class="card-description">
+              Understanding navigation architecture and implementing
+              movement between different screens in an Android
+              application.
+            </p>
+
+            <div class="video-heading">Lab 4 – Video Demonstration</div>
+
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/REPLACE_LAB4_VIDEO_ID"
+                title="Lab 4 Navigation video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="reflection-box">
+              <strong>Learning Reflection</strong>
+              <p>
+                This laboratory introduced me to navigation between
+                different application screens. I learned how to organise
+                destinations and provide a more structured experience
+                when users move through an application.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 5 -->
+
+        <article class="card">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-number">LAB 05</span>
+              <span class="tag">Database</span>
+            </div>
+
+            <h3>Room – Local Database</h3>
+
+            <p class="card-description">
+              Introduction to Room persistence library and the
+              implementation of local data storage in Android
+              applications.
+            </p>
+
+            <div class="video-heading">Lab 5 – Video Demonstration</div>
+
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/REPLACE_LAB5_VIDEO_ID"
+                title="Lab 5 Room database video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="reflection-box">
+              <strong>Learning Reflection</strong>
+              <p>
+                Through this laboratory, I gained an understanding of
+                local database management using Room. I learned how
+                structured data storage can help an application retain
+                information and manage records more effectively.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-label">Application Development</div>
+        <h2>My Android Projects</h2>
+        <p>
+          Applying the concepts learned throughout the laboratory
+          sessions to develop practical Android applications.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- PROJECT 1 -->
+
+        <article class="card project-card">
+          <div class="card-content">
+
+            <div class="card-top">
+              <span class="card-number">PROJECT 01</span>
+              <span class="tag">SDG 1</span>
+            </div>
+
+            <h3>SpendWise – Personal Budget Management</h3>
+
+            <p class="card-description">
+              An Android budgeting application designed to help users
+              record and organise their personal financial transactions.
+            </p>
+
+            <div class="project-info">
+              <div>
+                <h4>Problem Statement</h4>
+                <p>
+                  Managing personal finances can become difficult when
+                  income and expenses are not properly recorded.
+                  SpendWise addresses this by providing a centralised
+                  application for recording transactions and monitoring
+                  financial activity.
+                </p>
+              </div>
+
+              <div>
+                <h4>Key Features</h4>
+                <p>
+                  Income and expense recording, transaction management,
+                  navigation between application screens and financial
+                  history presentation.
+                </p>
+              </div>
+
+              <div>
+                <h4>Lessons Learned</h4>
+                <p>
+                  Developing SpendWise helped me combine interface
+                  design, user interaction and navigation into a
+                  functional Android application. I also gained
+                  experience organising application features and
+                  improving usability through practical implementation.
+                </p>
+              </div>
+            </div>
+
+            <div class="video-heading">Project 1 – Video Software Review (VSR)</div>
+
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/REPLACE_PROJECT1_VIDEO_ID"
+                title="SpendWise Project 1 video demonstration"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="project-buttons">
+              <a href="https://github.com/YOUR_USERNAME/YOUR_PROJECT1_REPOSITORY"
+                class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                View on GitHub ↗
+              </a>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+
+        <article class="card project-card">
+          <div class="card-content">
+
+            <div class="card-top">
+              <span class="card-number">PROJECT 02</span>
+              <span class="tag">SDG 1 · Enhanced</span>
+            </div>
+
+            <h3>SpendWise – Enhanced Budget Management</h3>
+
+            <p class="card-description">
+              An enhanced version of SpendWise that builds upon the
+              original budgeting application with improved transaction
+              management, receipt functionality and cloud integration.
+            </p>
+
+            <div class="project-info">
+              <div>
+                <h4>Problem Statement</h4>
+                <p>
+                  Basic financial tracking applications may provide
+                  limited ways to organise transaction records and
+                  access financial information across user accounts.
+                  The enhanced SpendWise application aims to improve
+                  transaction management and provide more organised
+                  financial record handling.
+                </p>
+              </div>
+
+              <div>
+                <h4>Key Features</h4>
+                <p>
+                  Improved transaction history with month-based sorting
+                  and search functionality, receipt-related camera
+                  functionality, Firebase Authentication and
+                  account-associated financial data using Cloud Firestore.
+                </p>
+              </div>
+
+              <div>
+                <h4>Lessons Learned</h4>
+                <p>
+                  Project 2 strengthened my understanding of integrating
+                  application features with cloud-based services.
+                  I also learned the importance of associating financial
+                  records with the correct authenticated user and
+                  improving data organisation and application reliability.
+                </p>
+              </div>
+            </div>
+
+            <div class="video-heading">Project 2 – Video Software Review (VSR)</div>
+
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/REPLACE_PROJECT2_VIDEO_ID"
+                title="SpendWise Project 2 video demonstration"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="project-buttons">
+              <a href="https://github.com/YOUR_USERNAME/YOUR_PROJECT2_REPOSITORY"
+                class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                View on GitHub ↗
+              </a>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION -->
+
+  <section id="reflection">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-label">Personal Development</div>
+        <h2>Reflection & Learning Journey</h2>
+        <p>My overall experience throughout the Android Development course.</p>
+      </div>
+
+      <div class="profile-card">
+        <p>
+          Throughout this course, I developed a stronger understanding
+          of Android application development, starting from the basic
+          development environment and progressing towards more advanced
+          application features. The laboratory activities allowed me
+          to gain practical experience with Jetpack Compose, interface
+          design, navigation and database management. Developing
+          SpendWise Project 1 and Project 2 gave me the opportunity
+          to apply these concepts in a real application while addressing
+          implementation challenges involving data management and
+          application functionality. Overall, this learning journey
+          improved my problem-solving abilities, programming skills
+          and understanding of the Android development process.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-label">Technical Competencies</div>
+        <h2>Skills & Tech Stack</h2>
+        <p>Technologies and tools explored throughout the laboratory and project activities.</p>
+      </div>
+
+      <div class="skills-grid">
+        <span class="skill">Kotlin</span>
+        <span class="skill">Android Studio</span>
+        <span class="skill">Jetpack Compose</span>
+        <span class="skill">Material Design</span>
+        <span class="skill">Navigation</span>
+        <span class="skill">Room Database</span>
+        <span class="skill">SQLite</span>
+        <span class="skill">Firebase Authentication</span>
+        <span class="skill">Firebase Firestore</span>
+        <span class="skill">Camera Integration</span>
+        <span class="skill">CRUD Operations</span>
+        <span class="skill">Git & GitHub</span>
+        <span class="skill">UI/UX Design</span>
+        <span class="skill">Application Testing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+
+  <section id="resources">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-label">References & Documentation</div>
+        <h2>Resources & Acknowledgements</h2>
+        <p>Learning materials and technical documentation used during development.</p>
+      </div>
+
+      <div class="resource-list">
+
+        <a class="resource-item"
+          href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=18475"
+          target="_blank" rel="noopener noreferrer">
+          <span>Lab 0 – Getting Started with Android Development</span>
+          <small>UKM Folio ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=32808"
+          target="_blank" rel="noopener noreferrer">
+          <span>Lab 1 – Basic Layout with Jetpack Compose</span>
+          <small>UKM Folio ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=44817"
+          target="_blank" rel="noopener noreferrer">
+          <span>Lab 2 – Interaction with Jetpack Compose</span>
+          <small>UKM Folio ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=52445"
+          target="_blank" rel="noopener noreferrer">
+          <span>Lab 3 – Material Design</span>
+          <small>UKM Folio ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=62479"
+          target="_blank" rel="noopener noreferrer">
+          <span>Lab 4 – Navigation</span>
+          <small>UKM Folio ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=71729"
+          target="_blank" rel="noopener noreferrer">
+          <span>Lab 5 – Room</span>
+          <small>UKM Folio ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://developer.android.com/develop/ui/compose"
+          target="_blank" rel="noopener noreferrer">
+          <span>Android Developers – Jetpack Compose Documentation</span>
+          <small>Official Docs ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://developer.android.com/training/data-storage/room"
+          target="_blank" rel="noopener noreferrer">
+          <span>Android Developers – Room Persistence Library</span>
+          <small>Official Docs ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://firebase.google.com/docs/firestore"
+          target="_blank" rel="noopener noreferrer">
+          <span>Firebase – Cloud Firestore Documentation</span>
+          <small>Official Docs ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://firebase.google.com/docs/auth"
+          target="_blank" rel="noopener noreferrer">
+          <span>Firebase – Authentication Documentation</span>
+          <small>Official Docs ↗</small>
+        </a>
+
+        <a class="resource-item"
+          href="https://developer.android.com/training/camera"
+          target="_blank" rel="noopener noreferrer">
+          <span>Android Developers – Camera Documentation</span>
+          <small>Official Docs ↗</small>
+        </a>
+
+      </div>
+
+      <div class="acknowledgement">
+        <strong style="color: var(--primary);">Acknowledgement of AI Assistance</strong>
+        <p style="margin-top: 8px;">
+          AI-assisted tools, including ChatGPT, were used as supplementary
+          learning resources during the development process. Assistance
+          was used for understanding programming concepts, troubleshooting
+          implementation issues, exploring possible solutions and improving
+          documentation. All application implementation, testing and
+          verification should be reviewed and understood by the student.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-content">
+    <div>
+      <strong>Muhammad Amirul Haizat bin Mod Azmi</strong>
+      <p>Matric No: A216622 | Universiti Kebangsaan Malaysia</p>
+    </div>
+
+    <p>
+      Android Development ePortfolio · © <span id="year"></span>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Automatic footer year
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // Mobile navigation menu
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Close mobile navigation after selecting a section
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
+
+</body>
+</html>
